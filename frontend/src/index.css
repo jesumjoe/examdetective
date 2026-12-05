@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-burgundy-950 selection:bg-burgundy-700 selection:text-white;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(158, 25, 64, 0.13), transparent 40%),
+      radial-gradient(circle at 88% 15%, rgba(128, 0, 32, 0.10), transparent 44%),
+      radial-gradient(circle at 50% 92%, rgba(223, 107, 143, 0.12), transparent 46%),
+      linear-gradient(160deg, #ffffff 0%, #fcf5f7 52%, #f6e7ec 100%);
+    background-attachment: fixed;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-xl border border-burgundy-200/75 shadow-[0_10px_34px_rgba(128,0,32,0.08)];
+  }
+  .glass-card {
+    @apply bg-white/65 backdrop-blur-lg border border-burgundy-200/70 shadow-[0_4px_20px_rgba(128,0,32,0.06)];
+  }
+  .glass-well {
+    @apply bg-white/55 backdrop-blur-md border border-burgundy-200/60;
+  }
+  .glass-input {
+    @apply bg-white/85 backdrop-blur-sm border border-burgundy-200 text-burgundy-950 placeholder-burgundy-400/70 focus:outline-none focus:border-burgundy-700 focus:ring-2 focus:ring-burgundy-700/15;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8edf1;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 0, 32, 0.32);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 0, 32, 0.58);
+}
+
+/* Print styles for Question Paper & Summary */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .exam-sheet, .summary-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    color: black !important;
+    background: white !important;
+    backdrop-filter: none !important;
+  }
+}
